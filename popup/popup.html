@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll Budget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 340px;
+      min-height: 200px;
+      background: #0f0e1a;
+      color: #f0eeff;
+      font-family: 'DM Sans', sans-serif;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .logo { font-size: 22px; }
+    .title { font-family: 'DM Serif Display', serif; font-size: 18px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* Add site form */
+    .add-section { margin-bottom: 20px; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 10px;
+    }
+    .input-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    input[type="text"], input[type="number"] {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #f0eeff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"] { flex: 1; }
+    input[type="number"] { width: 64px; text-align: center; }
+    input::placeholder { color: rgba(255,255,255,0.25); }
+    input:focus { border-color: rgba(150,100,255,0.6); }
+
+    .add-btn {
+      background: linear-gradient(135deg, #7c4dff, #e040fb);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      transition: opacity 0.15s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .add-btn:hover { opacity: 0.85; transform: scale(0.97); }
+    .hint { font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 4px; }
+
+    /* Sites list */
+    .sites-section { }
+    .empty {
+      text-align: center;
+      color: rgba(255,255,255,0.25);
+      font-size: 13px;
+      padding: 20px 0;
+      font-style: italic;
+    }
+
+    .site-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .site-info { flex: 1; min-width: 0; }
+    .site-domain {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f0eeff;
+    }
+    .site-progress-wrap {
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .site-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c4dff, #e040fb);
+      transition: width 0.3s;
+    }
+    .site-meta {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 3px;
+    }
+    .site-meta.exceeded { color: #e040fb; }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.2);
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
+      flex-shrink: 0;
+    }
+    .remove-btn:hover { color: #e040fb; background: rgba(224,64,251,0.1); }
+
+    /* Reset */
+    .footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .reset-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      color: rgba(255,255,255,0.35);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      padding: 5px 10px;
+      transition: all 0.15s;
+    }
+    .reset-btn:hover { color: #f0eeff; border-color: rgba(255,255,255,0.3); }
+    .today-label { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">⏱</div>
+    <div>
+      <div class="title">Scroll Budget</div>
+      <div class="subtitle">Daily time limits</div>
+    </div>
+  </div>
+
+  <div class="add-section">
+    <div class="section-label">Add a site</div>
+    <div class="input-row">
+      <input type="text" id="domain-input" placeholder="e.g. reddit.com" />
+      <input type="number" id="budget-input" value="10" min="1" max="480" title="Minutes per day" />
+      <button class="add-btn" id="add-btn">Add</button>
+    </div>
+    <div class="hint">Budget is in minutes per day</div>
+  </div>
+
+  <div class="sites-section">
+    <div class="section-label">Tracked sites</div>
+    <div id="sites-list"><div class="empty">No sites tracked yet</div></div>
+  </div>
+
+  <div class="footer">
+    <div class="today-label" id="today-label"></div>
+    <button class="reset-btn" id="reset-btn">Reset today's usage</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
